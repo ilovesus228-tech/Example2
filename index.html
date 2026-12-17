@@ -1,0 +1,2624 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"><title>ЭлитДетейл</title><style>
+:root{--red:#e71932;--ease:cubic-bezier(.22,1,.36,1);--fast:.18s;--slow:.6s}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}header{position:absolute;z-index:5;top:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,24px);gap:20px}.logo,h1{font-weight:1000;font-style:italic;letter-spacing:-.065em}.logo{font-size:clamp(20px,2.4vw,36px)}.red{color:var(--red)}nav{display:flex;gap:26px;font-size:13px}nav a{padding:14px 0;color:#aaa;transition:color var(--fast)}nav a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 22px;border:1px solid #ffffff35;background:transparent;color:white;cursor:pointer;transition:background var(--fast),transform var(--fast);border-radius:4px}.btn:hover{background:var(--red)}.btn:active{transform:scale(.96)}.hero{height:100svh;min-height:520px;position:relative;display:grid;place-items:center;overflow:hidden;background:#000}.car{position:absolute;inset:5% 0 0;background:url(car.jpg) center top / auto 100% no-repeat;mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);animation:ignite 2s var(--ease) both}.shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,transparent 25%,transparent 75%,#000 100%);pointer-events:none}.brand{position:relative;text-align:center;transform:translateY(-8vh);animation:appear 1.2s .55s var(--ease) both}.eyebrow{font-size:clamp(8px,1vw,13px);letter-spacing:.55em;font-weight:700;color:#ddd}h1{font-size:clamp(45px,9vw,150px);margin:8px 0;line-height:1;white-space:nowrap;filter:drop-shadow(0 5px 8px #000);background:linear-gradient(#fff 25%,#b4b4b4 49%,#fff 53%,#858585 100%);background-clip:text;color:transparent}h1 span{background:linear-gradient(#ff3547,#a60016 48%,#f51d36 53%,#83000e);background-clip:text;color:transparent}.down{position:absolute;bottom:25px;font-size:12px;letter-spacing:.2em;color:#aaa;padding:15px}.section{max-width:1200px;margin:auto;padding:90px 28px}h2{font-size:clamp(32px,5vw,64px);letter-spacing:-.05em;margin:0 0 28px;text-wrap:balance}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#111;border:1px solid #292929;padding:30px;min-height:220px;border-radius:8px}.card small{color:var(--red)}.card h3{font-size:24px}.card p,.muted{color:#aaa;line-height:1.6}.card button{margin-top:12px}.contact{border-top:1px solid #292929}dialog{background:#151515;color:white;border:1px solid #444;border-radius:12px;width:min(440px,92vw);padding:26px}dialog::backdrop{background:#000b}form{display:grid;gap:14px}input,select{width:100%;padding:14px;background:#222;color:white;border:1px solid #444;border-radius:4px}label{display:grid;gap:6px}footer{padding:25px;text-align:center;color:#777;border-top:1px solid #222}@keyframes ignite{0%{opacity:.08}35%{opacity:.5}100%{opacity:1}}@keyframes appear{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}@media(max-width:650px){header{padding:12px 16px;gap:8px}nav{gap:12px;font-size:11px}header .btn{display:none}.car{inset:16% 0 8%;background-size:auto 78%;background-position:center 25%}.brand{transform:translateY(-12vh)}.cards{grid-template-columns:1fr}.section{padding:55px 20px}.shade{background:linear-gradient(90deg,#0004,transparent 25%,transparent 75%,#0004)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}} 
+.hero{min-height:480px;isolation:isolate}.halo{position:absolute;width:min(78vw,1100px);height:85%;top:0;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 40%,#ff850b 0%,#b83b08 28%,#4b1005 49%,transparent 73%);opacity:0;animation:halo 1.5s .35s var(--ease) forwards}.vehicle{position:absolute;width:min(65vw,1050px);aspect-ratio:770/480;left:50%;top:49%;transform:translate(-50%,-50%);mask-image:linear-gradient(#000 75%,transparent 100%)}.vehicle img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}.base{animation:basein 1.6s var(--ease) both}.lamps{opacity:0;animation:lamps 1.7s 1.1s linear forwards}.beam{position:absolute;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff5d88c 0%,#ffca7950 15%,#ffb75a18 36%,transparent 68%);mix-blend-mode:screen;opacity:0;animation:lamps 1.7s 1.1s linear forwards}.left{left:17.5%}.right{left:84.4%}.brand{z-index:2;transform:translateY(-3vh);animation:appear .65s .85s var(--ease) both}h1{font-size:clamp(36px,7.2vw,118px);font-stretch:condensed;letter-spacing:-.075em}.shade{background:linear-gradient(0deg,#000 0%,transparent 38%),linear-gradient(90deg,#000 0%,transparent 24%,transparent 76%,#000 100%)}header{max-width:1200px;left:50%;transform:translateX(-50%);padding:16px 24px}header .logo{font-size:clamp(18px,2vw,30px)}header .btn{border:0;font-size:12px}.down{z-index:3;font-size:22px;opacity:.65}.eyebrow{font-size:clamp(7px,.75vw,11px)}@keyframes halo{to{opacity:1}}@keyframes basein{from{opacity:.22}to{opacity:1}}@keyframes lamps{0%{opacity:0}12%{opacity:.75}20%{opacity:.25}35%{opacity:1}100%{opacity:1}}@media(max-width:650px){.vehicle{width:105vw;top:49%}.halo{width:120vw;height:65%;top:12%}.brand{transform:translateY(-2vh)}h1{font-size:9.6vw}header{padding:14px 12px}.shade{background:linear-gradient(0deg,#000,transparent 35%)}}@media(prefers-reduced-motion:reduce){.halo,.lamps,.beam{opacity:1}.base,.brand{opacity:1}}:focus-visible{outline:2px solid #ff6a42;outline-offset:4px}
+
+/* Fix: keep the oversized 01–04 numerals separate from the description paragraph typography. */
+#elit-principles .principles-item > .principles-number{
+  display:block;
+  margin:0;
+  color:#303034;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(128px,12.5vw,160px);
+  font-weight:900;
+  letter-spacing:-.085em;
+  line-height:.78;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  #elit-principles .principles-item > .principles-number{
+    font-size:clamp(112px,34vw,136px);
+  }
+}
+</style><style>
+body{background:#000;overflow-x:hidden}.intro{height:100svh;min-height:0;position:relative;background:#000;overflow:hidden}.stage{position:absolute;inset:0;display:grid;place-items:center}.frame{position:relative;width:min(100vw,177.68svh);aspect-ratio:1672/941}.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame .lights{z-index:3}.frame .car{inset:0;background:none;mask-image:none;animation:none}.frame .studio{z-index:4}.frame .final{z-index:5}header{opacity:0;max-width:none;padding:0 6.8%;height:7.7svh;left:0;transform:none;background:#050505;z-index:10}header .logo img{width:clamp(125px,16.5vw,280px);display:block}header nav{gap:clamp(15px,5vw,84px);font-size:clamp(12px,1.3vw,22px)}header nav a{color:#ddd}header .btn{border:1px solid #f43d32;border-radius:6px;min-height:0;padding:12px 30px;font-size:clamp(12px,1.3vw,22px)}@media(max-width:650px){header{height:64px;padding:0 16px}header nav{display:none}header .btn{display:flex;padding:9px 13px}.frame{width:100vw;transform:scale(1.12)}.stage{background:#000}}@media(prefers-reduced-motion:reduce){.frame .final,header{opacity:1}}
+</style><style>.frame{width:max(100vw,177.68svh);max-width:none;flex-shrink:0;transform:none}.frame .studio-layer{z-index:0}.shadow-layer{position:absolute;z-index:1;left:22%;right:22%;top:79%;height:13%;background:radial-gradient(ellipse,#000 15%,transparent 72%);opacity:0}.frame .neutral-layer{z-index:2}.frame .warm-layer{z-index:3}.frame .headlight-layer{z-index:4;mix-blend-mode:screen}.frame .title-layer{z-index:5;inset:auto;left:17%;top:12%;width:70%;height:21.5%;object-fit:contain}.frame img{pointer-events:none}@media(max-width:650px){.frame{width:max(100vw,177.68svh);transform:none}.frame .title-layer{width:88%;left:6%;top:8%;height:25%}}@media(prefers-reduced-motion:reduce){.frame img,.shadow-layer,header{opacity:1}}</style>
+<style>
+.frame .title-lockup{position:absolute;z-index:5;left:17%;top:12%;width:70%;aspect-ratio:2340/406;pointer-events:none}
+.frame .title-lockup .company-reveal{position:absolute;z-index:2;left:0;top:25.62%;width:100%;height:74.38%;overflow:hidden;clip-path:inset(0 100% 0 0)}
+.frame .title-lockup .descriptor-reveal{position:absolute;z-index:1;left:0;top:0;width:100%;height:17.98%;overflow:hidden;clip-path:none}
+.frame .title-lockup img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:1}
+.frame .title-lockup .descriptor-reveal img{transform:translateY(160%)}
+@media(max-width:650px){.frame .title-lockup{width:88%;left:6%;top:8%}}
+@media(prefers-reduced-motion:reduce){.frame .title-lockup .company-reveal,.frame .title-lockup .descriptor-reveal{clip-path:none!important}.frame .title-lockup .descriptor-reveal img{transform:none!important}}
+</style>
+
+<style id="car-scroll-zoom-style">
+/* A gentle scroll-linked zoom for the car only; the studio and typography stay fixed. */
+.frame .neutral-layer,
+.frame .warm-layer,
+.frame .headlight-layer,
+.frame .shadow-layer{
+  transform:scale(var(--car-scroll-scale,1));
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+@media(prefers-reduced-motion:reduce){
+  .frame .neutral-layer,
+  .frame .warm-layer,
+  .frame .headlight-layer,
+  .frame .shadow-layer{transform:none!important;will-change:auto}
+}
+</style>
+
+<style id="section-transition-style">
+/* Blend the bottom of the full-screen intro into the services section. */
+.intro::after{
+  content:"";
+  position:absolute;
+  z-index:6;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:clamp(150px,24vh,280px);
+  background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,.42) 48%,#050505 100%);
+  pointer-events:none;
+}
+#services{
+  position:relative;
+  padding-top:clamp(105px,14vh,170px);
+}
+#services::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:clamp(70px,11vh,125px);
+  background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,0) 100%);
+  pointer-events:none;
+}
+/* The services content eases into view as the visitor scrolls from the hero. */
+html.has-services-reveal #services > .eyebrow,
+html.has-services-reveal #services > h2,
+html.has-services-reveal #services > .cards{
+  opacity:0;
+  transform:translate3d(0,26px,0);
+  filter:blur(3px);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1),
+             transform .85s cubic-bezier(.22,1,.36,1),
+             filter .85s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform,filter;
+}
+html.has-services-reveal #services > h2{transition-delay:.07s}
+html.has-services-reveal #services > .cards{transition-delay:.14s}
+html.has-services-reveal #services.is-visible > .eyebrow,
+html.has-services-reveal #services.is-visible > h2,
+html.has-services-reveal #services.is-visible > .cards{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  filter:blur(0);
+}
+@media(prefers-reduced-motion:reduce){
+  .intro::after{height:100px}
+  html.has-services-reveal #services > .eyebrow,
+  html.has-services-reveal #services > h2,
+  html.has-services-reveal #services > .cards{
+    opacity:1;
+    transform:none;
+    filter:none;
+    transition:none;
+    will-change:auto;
+  }
+}
+</style>
+
+
+<style id="scrolling-header-panel-style">
+/* Keep the top controls available while scrolling. The dark backing panel
+   unfolds behind the logo and navigation as the page moves down. */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  width:100%;
+  z-index:40;
+  background:transparent !important;
+  isolation:isolate;
+  /* Keep the backing panel pinned to the very top of the viewport. */
+  transform:none !important;
+  will-change:auto;
+}
+.header-liquid-panel{
+  position:absolute;
+  z-index:0;
+  /* A 1px bleed keeps the glass flush with the top edge. */
+  inset:-1px 0 -12px 0;
+  background:rgba(5,5,5,.88);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  border-radius:0 0 8px 8px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+  opacity:var(--header-panel-alpha,0);
+  transform:translate3d(0,var(--header-panel-y,-16px),0) scaleY(var(--header-panel-scale,.86));
+  transform-origin:top center;
+  pointer-events:none;
+  will-change:opacity,transform;
+  --glass-ior:2.4;
+  --glass-profile:soft;
+  --glass-bezel:13;
+  --glass-depth:15;
+  --glass-gap:6;
+  --glass-blur:1.1;
+  --glass-saturate:1.35;
+  --glass-rainbow:.22;
+  --glass-bright:1.04;
+  --glass-light:325;
+  --glass-shine:.72;
+  --glass-rim:1.1;
+  --glass-glow:.12;
+  --glass-side:.14;
+  --glass-shade:.05;
+}
+header > *:not(.header-liquid-panel){
+  position:relative;
+  z-index:1;
+  /* Only the controls settle downward; the translucent backing stays flush
+     against the top edge and never exposes a gap while scrolling. */
+  translate:0 var(--header-drop,0px);
+}
+@media(prefers-reduced-motion:reduce){
+  header{transform:none!important;will-change:auto}
+  header > *{translate:none!important}
+  .header-liquid-panel{transform:none!important;will-change:auto}
+}
+</style>
+
+
+<style id="philosophy-text-section-style">
+/* Full-height typography section directly after the cinematic intro. */
+#philosophy-text{
+  min-height:100svh;
+  width:100%;
+  display:grid;
+  place-items:center;
+  padding:clamp(92px,13vh,142px) 24px clamp(76px,10vh,110px);
+  background:#000;
+  color:#c7c7c7;
+  overflow:visible;
+}
+#philosophy-text .philosophy-copy{
+  width:min(100%,1000px);
+  margin:0 auto;
+  color:#c7c7c7;
+  text-align:center;
+  font-family:Montserrat,"Arial Black",Arial,sans-serif;
+  font-size:clamp(30px,3.65vw,64px);
+  font-weight:900;
+  line-height:1.13;
+  letter-spacing:-.047em;
+  text-wrap:balance;
+}
+#philosophy-text .accent{
+  color:var(--red);
+}
+@media(max-width:650px){
+  #philosophy-text{
+    min-height:100svh;
+    padding:100px 22px 76px;
+  }
+  #philosophy-text .philosophy-copy{
+    width:100%;
+    font-size:clamp(28px,7.2vw,40px);
+    line-height:1.17;
+    letter-spacing:-.045em;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #philosophy-text .philosophy-copy{animation:none!important;transition:none!important}
+}
+</style>
+
+
+<style id="about-studio-section-style">
+/* Studio introduction block: editorial two-column composition with a three-part feature row. */
+#about-studio{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  min-height:100svh;
+  max-width:1360px;
+  margin:0 auto;
+  padding:clamp(104px,11vh,148px) clamp(24px,5vw,76px) clamp(82px,9vh,118px);
+  background:#000;
+  color:#f4f4f4;
+  overflow:hidden;
+}
+#about-studio .about-top{
+  display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  align-items:center;
+  gap:clamp(42px,5.2vw,82px);
+}
+#about-studio .about-photo{
+  position:relative;
+  z-index:0;
+  margin:0;
+  aspect-ratio:1.32;
+  min-width:0;
+  border:1px solid #242424;
+  background:#090909;
+}
+#about-studio .about-photo::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-13px 13px 13px -13px;
+  border:1px solid #292929;
+  pointer-events:none;
+}
+#about-studio .about-photo img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 55%;
+  filter:brightness(.91) contrast(1.06) saturate(.9);
+}
+
+#about-studio .about-copy{
+  position:relative;
+  z-index:0;
+  min-width:0;
+  isolation:isolate;
+}
+#about-studio .about-copy::before{
+  content:"01";
+  position:absolute;
+  z-index:-1;
+  top:-.64em;
+  right:-.02em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.075);
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(170px,20vw,310px);
+  font-weight:900;
+  letter-spacing:-.09em;
+  line-height:1;
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+#about-studio .about-title{
+  max-width:660px;
+  margin:0 0 30px;
+  color:#f4f4f4;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(35px,4.2vw,61px);
+  font-weight:900;
+  line-height:1.04;
+  letter-spacing:-.065em;
+  text-wrap:balance;
+}
+#about-studio .about-title .accent{color:var(--red)}
+#about-studio .about-description{
+  max-width:620px;
+  padding-left:25px;
+  border-left:1px solid var(--red);
+  color:#a9a9a9;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(12px,.98vw,15px);
+  font-style:italic;
+  font-weight:700;
+  line-height:1.82;
+}
+#about-studio .about-description p{margin:0 0 19px}
+#about-studio .about-description p:last-child{margin-bottom:0}
+#about-studio .about-points{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(22px,3vw,48px);
+  margin-top:clamp(58px,7vw,94px);
+}
+#about-studio .about-point{
+  min-width:0;
+  padding-top:20px;
+  border-top:1px solid #303030;
+}
+#about-studio .about-point-number{
+  margin:0 0 12px;
+  color:#f1f1f1;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(34px,3.8vw,54px);
+  font-weight:900;
+  letter-spacing:-.065em;
+  line-height:1;
+}
+#about-studio .about-point-number span{color:var(--red)}
+#about-studio .about-point-title{
+  margin:0 0 8px;
+  color:#ededed;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(10px,.92vw,13px);
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+#about-studio .about-point-description{
+  max-width:330px;
+  margin:0;
+  color:#858585;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.65;
+}
+@media(max-width:900px){
+  #about-studio{padding-top:100px}
+  #about-studio .about-top{grid-template-columns:minmax(0,1fr);gap:44px}
+  #about-studio .about-photo{width:min(100%,720px);aspect-ratio:1.55}
+  #about-studio .about-copy{max-width:760px}
+  #about-studio .about-copy::before{top:-.45em;font-size:clamp(150px,27vw,260px)}
+  #about-studio .about-title{max-width:720px}
+  #about-studio .about-description{max-width:720px}
+}
+@media(max-width:600px){
+  #about-studio{min-height:0;padding:86px 22px 76px}
+  #about-studio .about-top{gap:37px}
+  #about-studio .about-photo{aspect-ratio:1.22}
+  #about-studio .about-photo::before{inset:-8px 8px 8px -8px}
+  
+  
+  #about-studio .about-title{font-size:clamp(33px,9vw,46px);margin-bottom:22px}
+  #about-studio .about-description{padding-left:17px;font-size:12px;line-height:1.72}
+  #about-studio .about-description p{margin-bottom:14px}
+  #about-studio .about-points{grid-template-columns:1fr;gap:22px;margin-top:48px}
+  #about-studio .about-point{padding-top:15px}
+  #about-studio .about-point-number{font-size:38px;margin-bottom:8px}
+  #about-studio .about-point-description{max-width:none}
+}
+</style>
+
+
+<style id="service-marquee-style">
+/* Seamless service ticker placed between the philosophy and studio sections. */
+.service-marquee{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  padding:clamp(17px,1.45vw,23px) 0;
+  background:#030303;
+  border-top:1px solid rgba(255,255,255,.13);
+  border-bottom:1px solid rgba(255,255,255,.13);
+  isolation:isolate;
+}
+.service-marquee__track{
+  display:flex;
+  width:max-content;
+  align-items:center;
+  animation:elit-service-marquee 34s linear infinite;
+  will-change:transform;
+}
+.service-marquee__group{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+}
+.service-marquee__item{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  padding:0 clamp(19px,2.15vw,36px);
+  color:#d5d5d5;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(16px,1.55vw,25px);
+  font-weight:900;
+  letter-spacing:.015em;
+  line-height:1.2;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.service-marquee__item::after{
+  content:"";
+  display:inline-block;
+  flex:0 0 auto;
+  width:7px;
+  height:7px;
+  margin-left:clamp(24px,2.8vw,45px);
+  background:var(--red,#e71932);
+  transform:rotate(45deg);
+}
+.service-marquee__sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+@keyframes elit-service-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+@media(max-width:650px){
+  .service-marquee{padding:15px 0}
+  .service-marquee__track{animation-duration:27s}
+  .service-marquee__item{padding:0 17px;font-size:15px}
+  .service-marquee__item::after{width:6px;height:6px;margin-left:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-marquee__track{width:100%;animation:none;transform:none;will-change:auto}
+  .service-marquee__group{width:100%;justify-content:center;flex-wrap:wrap;row-gap:12px}
+  .service-marquee__group:nth-child(2){display:none}
+  .service-marquee__item{padding:0 14px}
+}
+
+/* Keep the ticker visually unchanged on hover; let it continue moving. */
+.service-marquee:hover{background:#030303;}
+.service-marquee:hover .service-marquee__item{color:#d5d5d5;}
+
+/* Use the brand red for selected text throughout the page. */
+::selection{background:#e71932;color:#fff;}
+::-moz-selection{background:#e71932;color:#fff;}
+</style>
+
+
+<style id="elit-liquid-glass-style">
+/* Liquid Glass library: a restrained diamond (IOR 2.4) finish, used only
+   on the navigation backing, studio photo and interactive/action surfaces. */
+.header-liquid-panel{
+  --glass-ior:2.4;
+}
+.about-photo__diamond-glass{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  display:block;
+  border-radius:inherit;
+  pointer-events:none;
+  --glass-ior:2.4;
+  --glass-profile:soft;
+  --glass-bezel:18;
+  --glass-depth:22;
+  --glass-gap:6;
+  --glass-blur:.25;
+  --glass-saturate:1.12;
+  --glass-rainbow:.24;
+  --glass-bright:1.035;
+  --glass-light:325;
+  --glass-shine:.72;
+  --glass-rim:1.15;
+  --glass-glow:.12;
+  --glass-side:.16;
+  --glass-shade:.06;
+}
+.btn[data-glass="button"]{
+  --glass-ior:2.4;
+  --glass-profile:soft;
+  --glass-bezel:12;
+  --glass-depth:13;
+  --glass-gap:5;
+  --glass-blur:.5;
+  --glass-saturate:1.2;
+  --glass-rainbow:.16;
+  --glass-bright:1.035;
+  --glass-light:325;
+  --glass-shine:.66;
+  --glass-rim:1;
+  --glass-glow:.1;
+  --glass-side:.14;
+  --glass-shade:.05;
+}
+.card[data-glass="panel"]{
+  --glass-ior:2.4;
+  --glass-profile:soft;
+  --glass-bezel:18;
+  --glass-depth:17;
+  --glass-gap:7;
+  --glass-blur:1.2;
+  --glass-saturate:1.3;
+  --glass-rainbow:.18;
+  --glass-bright:1.035;
+  --glass-light:325;
+  --glass-shine:.48;
+  --glass-rim:1;
+  --glass-glow:.08;
+  --glass-side:.12;
+  --glass-shade:.06;
+}
+/* The library injects its own layers; keep those layers from intercepting UI. */
+.about-photo__diamond-glass.lg-host,
+.header-liquid-panel.lg-host{pointer-events:none}
+</style>
+
+
+<style id="elit-black-header-and-glass-nav-style">
+:root{--site-header-height:clamp(64px,7.7svh,88px)}
+header{
+  height:var(--site-header-height)!important;
+  padding:0 6.8%!important;
+  background:transparent!important;
+}
+header .header-liquid-panel{
+  inset:0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+  border-radius:0!important;
+  background:#000!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.38)!important;
+  opacity:var(--header-panel-alpha,0);
+  transform:translate3d(0,var(--header-panel-y,0px),0) scaleY(var(--header-panel-scale,1));
+  transform-origin:top center;
+  transition:opacity .22s ease;
+  pointer-events:none;
+}
+header .logo,header>.btn{position:relative;z-index:1}
+.section-nav-panel{
+  position:fixed;
+  z-index:39;
+  top:calc(var(--site-header-height) + 12px);
+  left:50%;
+  width:max-content;
+  max-width:calc(100vw - 24px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(-50%,-13px,0) scale(.985);
+  transition:opacity .32s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility .32s;
+  will-change:opacity,transform;
+}
+.section-nav-panel.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translate3d(-50%,0,0) scale(1);
+}
+.section-nav{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:5px;
+  border:1px solid rgba(255,255,255,.19);
+  border-radius:999px;
+  background:rgba(18,18,18,.72);
+  box-shadow:0 14px 42px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);
+  backdrop-filter:blur(16px) saturate(1.35);
+  isolation:isolate;
+  --glass-ior:2.4;
+  --glass-profile:soft;
+  --glass-bezel:17;
+  --glass-depth:22;
+  --glass-gap:6;
+  --glass-blur:1.1;
+  --glass-saturate:1.35;
+  --glass-rainbow:.28;
+  --glass-bright:1.08;
+  --glass-light:325;
+  --glass-shine:.82;
+  --glass-rim:1.15;
+  --glass-glow:.14;
+  --glass-side:.16;
+  --glass-shade:.05;
+  --glass-accent:#fff;
+  --glass-pill:rgba(255,255,255,.18);
+  --glass-track:rgba(255,255,255,.055);
+  --glass-drop-zoom:1.08;
+  --glass-drop-rainbow:.9;
+  --glass-drop-rush:2.2;
+  --glass-drop-glint:.8;
+  --glass-drop-grow:.13;
+  --glass-drop-wide:1.25;
+  --glass-drop-speed:24;
+  --glass-drop-stretch:.72;
+  --glass-drop-smear:.22;
+  --glass-drop-veil:.16;
+  --glass-drop-frost:.12;
+}
+.section-nav a{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:clamp(76px,8vw,112px);
+  min-height:44px;
+  padding:11px 18px;
+  border-radius:999px;
+  color:#bcbcbc;
+  font-size:clamp(11px,.88vw,14px);
+  font-weight:750;
+  letter-spacing:.015em;
+  line-height:1;
+  white-space:nowrap;
+  text-align:center;
+  transition:color .24s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.section-nav a:hover,.section-nav a[aria-current="page"]{color:#fff}
+.section-nav a:focus-visible{outline:2px solid #e71932;outline-offset:2px}
+.section-nav.lg-tabs [data-lg-item]{color:#bcbcbc}
+.section-nav.lg-tabs[data-lg-accent] [data-lg-on]{color:#fff!important}
+.header-liquid-panel.lg-host{pointer-events:none}
+@media(max-width:650px){
+  :root{--site-header-height:64px}
+  header{padding:0 16px!important}
+  header .logo img{width:clamp(112px,34vw,150px)!important}
+  header>.btn{padding:9px 12px!important;font-size:11px!important}
+  .section-nav-panel{top:calc(var(--site-header-height) + 8px);width:calc(100vw - 20px);max-width:440px}
+  .section-nav{width:100%;gap:0;padding:4px}
+  .section-nav a{min-width:0;flex:1;padding:11px 5px;min-height:42px;font-size:clamp(10px,2.7vw,12px);letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .section-nav-panel{transition:none!important;transform:translate3d(-50%,0,0)!important}
+  header .header-liquid-panel{transition:none!important;transform:none!important}
+}
+</style>
+
+
+<style id="elit-header-button-and-glass-smoothness">
+/* Keep the booking action at its original horizontal position, exactly centered on the header's Y axis. */
+header .header-book-button{
+  align-self:center!important;
+  margin:0!important;
+  translate:0 0!important;
+  vertical-align:middle;
+}
+
+/* A calmer Liquid Glass drop: less stretch, smear and acceleration reduce visual judder. */
+.section-nav{
+  --glass-drop-speed:13.5;
+  --glass-drop-rush:1.25;
+  --glass-drop-grow:.075;
+  --glass-drop-wide:1.12;
+  --glass-drop-stretch:.22;
+  --glass-drop-smear:.06;
+  --glass-drop-rainbow:.24;
+  --glass-drop-glint:.18;
+  --glass-drop-veil:.12;
+  --glass-drop-frost:.06;
+  --glass-drop-zoom:1.045;
+  contain:layout paint;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.section-nav-panel{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+.section-nav a{
+  transition:color .28s ease;
+}
+@media(max-width:650px){
+  header .header-book-button{align-self:center!important;translate:0 0!important}
+  .section-nav{contain:layout paint}
+}
+@media(prefers-reduced-motion:reduce){
+  .section-nav{transform:none!important}
+}
+</style>
+
+
+<style id="services-gallery-style">
+/* Photo-led service gallery, styled to match the black/red visual language. */
+.services-section{
+  max-width:1300px;
+  padding:clamp(84px,10vw,132px) 28px clamp(84px,9vw,116px);
+  scroll-margin-top:calc(var(--site-header-height, 76px) + 60px);
+}
+.services-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(260px,.65fr);
+  align-items:end;
+  gap:36px;
+  margin-bottom:38px;
+}
+.services-heading h2{
+  margin:0;
+  font-size:clamp(38px,5vw,68px);
+  line-height:1.02;
+  letter-spacing:-.055em;
+}
+.services-heading h2 span{color:var(--red)}
+.services-heading p{
+  max-width:440px;
+  margin:0 0 4px auto;
+  padding-left:20px;
+  border-left:2px solid var(--red);
+  color:#a5a5a5;
+  font-size:clamp(13px,1vw,15px);
+  line-height:1.65;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+.service-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  width:100%;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #2b2b2b;
+  border-radius:12px;
+  background:#101010;
+  color:#fff;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  box-shadow:0 8px 26px rgba(0,0,0,.18);
+  transition:border-color .42s ease,transform .52s cubic-bezier(.22,1,.36,1),box-shadow .52s ease,background .42s ease;
+}
+.service-card__media{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1.78/1;
+  overflow:hidden;
+  background:#151515;
+}
+.service-card__media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.02) 45%,rgba(0,0,0,.24) 100%);
+  opacity:.75;
+  transition:opacity .55s ease;
+}
+.service-card__media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(1) saturate(.35) contrast(1.08) brightness(.78);
+  transform:scale(1.015);
+  transition:filter .72s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);
+}
+.service-card__body{
+  display:flex;
+  flex:1;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0;
+  min-height:128px;
+  padding:18px 19px 20px;
+  background:linear-gradient(145deg,#141414 0%,#0d0d0d 100%);
+}
+.service-card__copy{display:flex;flex-direction:column;gap:10px;min-width:0}
+.service-card__title{
+  display:block;
+  font-size:clamp(16px,1.25vw,19px);
+  line-height:1.22;
+  font-weight:800;
+  letter-spacing:-.025em;
+  transition:color .35s ease;
+}
+.service-card__description{
+  display:block;
+  max-width:360px;
+  color:#9b9b9b;
+  font-size:13px;
+  line-height:1.55;
+  font-style:italic;
+}
+.service-card:hover,.service-card:focus-visible{
+  border-color:rgba(231,25,50,.9);
+  background:#121212;
+  transform:translateY(-4px);
+  box-shadow:0 16px 42px rgba(231,25,50,.12),0 0 0 1px rgba(231,25,50,.13);
+}
+.service-card:hover .service-card__media img,.service-card:focus-visible .service-card__media img{
+  filter:grayscale(0) saturate(1.08) contrast(1.02) brightness(1);
+  transform:scale(1.055);
+}
+.service-card:hover .service-card__media::after,.service-card:focus-visible .service-card__media::after{opacity:.3}
+.service-card:hover .service-card__title,.service-card:focus-visible .service-card__title{color:#ff4357}
+.service-card:focus-visible{outline:2px solid #e71932;outline-offset:4px}
+.service-card--extra[hidden]{display:none!important}
+.services-grid.is-expanded .service-card--extra{grid-column:2}
+.services-more{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  min-width:min(310px,100%);
+  min-height:56px;
+  margin:38px auto 0;
+  padding:0 28px;
+  border:1px solid #4a4a4a;
+  border-radius:7px;
+  background:transparent;
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.services-more:hover,.services-more:focus-visible{
+  border-color:var(--red);
+  background:rgba(231,25,50,.08);
+  box-shadow:0 0 28px rgba(231,25,50,.1);
+}
+.services-more:focus-visible{outline:2px solid #e71932;outline-offset:4px}
+html.has-services-reveal #services .services-heading,
+html.has-services-reveal #services .services-grid,
+html.has-services-reveal #services .services-more{
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  filter:blur(7px);
+  transition:opacity .8s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .9s ease;
+}
+html.has-services-reveal #services .services-grid{transition-delay:.09s}
+html.has-services-reveal #services .services-more{transition-delay:.16s}
+html.has-services-reveal #services.is-visible .services-heading,
+html.has-services-reveal #services.is-visible .services-grid,
+html.has-services-reveal #services.is-visible .services-more{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  filter:blur(0);
+}
+@media(max-width:900px){
+  .services-section{max-width:820px}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .services-grid.is-expanded .service-card--extra{grid-column:auto}
+}
+@media(max-width:620px){
+  .services-section{padding:76px 18px 78px}
+  .services-heading{grid-template-columns:1fr;gap:18px;margin-bottom:26px}
+  .services-heading h2{font-size:clamp(34px,10vw,48px)}
+  .services-heading p{margin:0;max-width:100%;font-size:13px}
+  .services-grid{grid-template-columns:1fr;gap:16px}
+  .service-card__media{aspect-ratio:1.7/1}
+  .service-card__body{min-height:110px;padding:15px 16px 17px}
+  .service-card__title{font-size:17px}
+  .service-card__description{font-size:12px}
+  .services-more{width:100%;min-width:0;margin-top:27px}
+}
+@media(hover:none){
+  .service-card__media img{filter:grayscale(.25) saturate(.85) contrast(1.03) brightness(.92)}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-card,.service-card__media img,.service-card__title,.services-more{transition:none!important}
+  .service-card__media img{filter:none;transform:none}
+  html.has-services-reveal #services .services-heading,
+  html.has-services-reveal #services .services-grid,
+  html.has-services-reveal #services .services-more{opacity:1;transform:none;filter:none}
+}
+</style>
+
+
+<style id="elit-fixed-section-glass-lens">
+/* The glass lens rests on one section tab and eases only when the active section changes. */
+.section-nav > .lg-rest.lg-pill{
+  display:block!important;
+  opacity:1!important;
+  pointer-events:none!important;
+  will-change:transform,width,height;
+  transform:var(--elit-scroll-lens-transform,translate3d(5px,5px,0))!important;
+  width:var(--elit-scroll-lens-width,112px)!important;
+  height:var(--elit-scroll-lens-height,44px)!important;
+  border-radius:var(--elit-scroll-lens-radius,22px)!important;
+  transition:none!important;
+}
+.section-nav.is-lens-ready > .lg-rest.lg-pill{
+  transition:
+    transform 390ms cubic-bezier(.22,.78,.22,1),
+    width 390ms cubic-bezier(.22,.78,.22,1),
+    height 340ms cubic-bezier(.22,.78,.22,1),
+    border-radius 340ms cubic-bezier(.22,.78,.22,1) !important;
+}
+/* The library's free-running drop animation is replaced by fixed, section-based positioning. */
+.section-nav > .lg-drop,
+.section-nav > .lg-top{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .section-nav.is-lens-ready > .lg-rest.lg-pill{transition:none!important}
+}
+</style>
+
+
+<style id="elit-portfolio-gallery-style">
+/* Horizontal portfolio gallery: monochrome photography restores full color on hover. */
+.portfolio-section{
+  width:100%;
+  padding:clamp(74px,8.5vw,116px) 0 clamp(80px,9vw,120px);
+  scroll-margin-top:calc(var(--site-header-height,76px) + 52px);
+  overflow:hidden;
+}
+.portfolio-heading{
+  width:min(1300px,calc(100% - 56px));
+  margin:0 auto clamp(26px,3vw,42px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:32px;
+}
+.portfolio-heading h2{
+  margin:0;
+  color:#f2f2f2;
+  font-size:clamp(36px,4.7vw,64px);
+  line-height:1;
+  letter-spacing:-.055em;
+  font-weight:850;
+}
+.portfolio-heading h2 span{color:var(--red,#e71932)}
+.portfolio-heading p{
+  max-width:410px;
+  margin:0 0 2px;
+  color:#939393;
+  font-size:clamp(12px,.95vw,14px);
+  font-style:italic;
+  line-height:1.6;
+}
+.portfolio-track{
+  display:flex;
+  align-items:stretch;
+  gap:clamp(14px,1.35vw,22px);
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px max(28px,calc((100vw - 1300px)/2)) 24px;
+  scroll-padding-inline:max(28px,calc((100vw - 1300px)/2));
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  cursor:grab;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.portfolio-track::-webkit-scrollbar{display:none}
+.portfolio-track.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.portfolio-card{
+  position:relative;
+  flex:0 0 clamp(300px,34vw,540px);
+  height:clamp(300px,34vw,450px);
+  margin:0;
+  overflow:hidden;
+  background:#101010;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:3px;
+  scroll-snap-align:center;
+  isolation:isolate;
+}
+.portfolio-card::after{
+  content:"";
+  position:absolute;
+  inset:48% 0 0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.54) 100%);
+  opacity:.75;
+  transition:opacity .45s ease;
+}
+.portfolio-card img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(1) brightness(.78) contrast(1.05);
+  transform:scale(1.001);
+  transition:filter .68s cubic-bezier(.22,1,.36,1),transform 1.05s cubic-bezier(.22,1,.36,1);
+  -webkit-user-drag:none;
+  user-select:none;
+  pointer-events:none;
+}
+.portfolio-card:hover img,
+.portfolio-card:focus-within img,
+.portfolio-card:active img{
+  filter:grayscale(0) saturate(1.08) brightness(1.02) contrast(1.02);
+  transform:scale(1.045);
+}
+.portfolio-card:hover::after{opacity:.42}
+.portfolio-progress{
+  width:min(1300px,calc(100% - 56px));
+  height:2px;
+  margin:4px auto 0;
+  overflow:hidden;
+  background:rgba(255,255,255,.13);
+  transform:translateZ(0);
+}
+.portfolio-progress__fill{
+  display:block;
+  width:100%;
+  height:100%;
+  transform:scaleX(0);
+  transform-origin:left center;
+  background:var(--red,#e71932);
+  box-shadow:0 0 10px rgba(231,25,50,.32);
+  will-change:transform;
+}
+@media(max-width:760px){
+  .portfolio-section{padding:68px 0 82px}
+  .portfolio-heading{width:calc(100% - 36px);display:block;margin-bottom:22px}
+  .portfolio-heading h2{font-size:clamp(34px,9vw,48px)}
+  .portfolio-heading p{margin:12px 0 0;max-width:100%;font-size:12px}
+  .portfolio-track{gap:12px;padding:6px 18px 18px;scroll-padding-inline:18px}
+  .portfolio-card{flex-basis:min(82vw,430px);height:clamp(280px,78vw,390px)}
+  .portfolio-progress{width:calc(100% - 36px);margin-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-card img,.portfolio-card::after{transition:none!important}
+  .portfolio-track{scroll-behavior:auto}
+}
+</style>
+
+
+<style id="elit-principles-block-style">
+/* Brand principles block, styled to match the supplied dark editorial reference. */
+#elit-principles{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  min-height:clamp(570px,70vh,680px);
+  display:grid;
+  place-items:center;
+  padding:clamp(76px,8.5vw,112px) 24px clamp(92px,9vw,124px);
+  overflow:hidden;
+  color:#f4f4f4;
+  background:#111113;
+  border-top:1px solid rgba(255,255,255,.055);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  scroll-margin-top:calc(var(--site-header-height,76px) + 32px);
+}
+#elit-principles::before{
+  content:"ЭЛИТДЕТЕЙЛ";
+  position:absolute;
+  z-index:-1;
+  left:-.025em;
+  bottom:-.12em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.075);
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(112px,17vw,238px);
+  font-weight:900;
+  letter-spacing:-.095em;
+  line-height:.9;
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+#elit-principles .principles-inner{
+  position:relative;
+  z-index:1;
+  width:min(900px,100%);
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:start;
+  gap:clamp(52px,6vw,88px);
+}
+#elit-principles .principles-quote{
+  min-width:0;
+  padding-top:2px;
+}
+#elit-principles .principles-quote-mark{
+  display:block;
+  margin:0 0 4px;
+  color:var(--red,#e71932);
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(39px,4.2vw,55px);
+  font-weight:900;
+  letter-spacing:-.1em;
+  line-height:.82;
+}
+#elit-principles .principles-quote-text{
+  margin:0;
+  color:#f4f4f4;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(24px,2.45vw,35px);
+  font-weight:900;
+  line-height:1.16;
+  letter-spacing:-.052em;
+  text-wrap:balance;
+}
+#elit-principles .principles-signature{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:22px 0 0;
+  color:#858585;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.34em;
+  line-height:1.4;
+}
+#elit-principles .principles-signature::before{
+  content:"";
+  width:30px;
+  height:1px;
+  flex:0 0 30px;
+  background:var(--red,#e71932);
+}
+#elit-principles .principles-list{
+  min-width:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+#elit-principles .principles-item{
+  display:grid;
+  grid-template-columns:clamp(170px,14vw,200px) minmax(0,1fr);
+  gap:20px;
+  align-items:center;
+  padding:0 0 24px;
+  margin:0 0 24px;
+  border-bottom:1px solid rgba(255,255,255,.095);
+}
+#elit-principles .principles-item:last-child{
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:0;
+}
+#elit-principles .principles-number{
+  margin:0;
+  color:#303034;
+  font-family:Montserrat,Arial,sans-serif;
+  /* 400% larger than the original 28–37px numerals (5× total size). */
+  font-size:clamp(128px,12.5vw,160px);
+  font-weight:900;
+  letter-spacing:-.085em;
+  line-height:.78;
+  white-space:nowrap;
+}
+#elit-principles .principles-item h3{
+  margin:1px 0 8px;
+  color:#f0f0f0;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(15px,1.25vw,19px);
+  font-weight:850;
+  line-height:1.22;
+  letter-spacing:-.035em;
+}
+#elit-principles .principles-item p{
+  margin:0;
+  color:#9b9b9f;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(10px,.82vw,12px);
+  font-style:italic;
+  font-weight:650;
+  line-height:1.65;
+}
+@media(max-width:760px){
+  #elit-principles{
+    min-height:auto;
+    padding:76px 22px 100px;
+  }
+  #elit-principles::before{
+    left:-.04em;
+    bottom:-.04em;
+    font-size:clamp(82px,20vw,150px);
+  }
+  #elit-principles .principles-inner{
+    grid-template-columns:1fr;
+    gap:42px;
+    width:min(540px,100%);
+  }
+  #elit-principles .principles-quote-text{
+    max-width:540px;
+    font-size:clamp(27px,6.6vw,38px);
+  }
+  #elit-principles .principles-item{
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    align-items:start;
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+  #elit-principles .principles-number{
+    font-size:clamp(112px,34vw,136px);
+    line-height:.78;
+  }
+  #elit-principles .principles-item h3{font-size:16px}
+  #elit-principles .principles-item p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #elit-principles *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
+
+<style id="elitdetail-contact-block-style">
+#contact.contact-block{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(74px,8vw,112px) 28px clamp(86px,9vw,126px);
+  border-top:1px solid #242424;
+  background:#050505;
+  scroll-margin-top:calc(var(--site-header-height,76px) + 32px);
+}
+.contact-block__inner{width:min(1120px,100%);margin:0 auto}
+.contact-block__title{
+  margin:0 0 clamp(42px,5vw,66px);
+  color:#f5f5f5;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(34px,4.1vw,58px);
+  font-weight:900;
+  letter-spacing:-.055em;
+  line-height:1.04;
+}
+.contact-block__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(54px,9vw,145px);align-items:start}
+.contact-details{display:grid;gap:clamp(30px,3.8vw,48px);padding-top:2px}
+.contact-detail{display:grid;gap:12px;max-width:470px}
+.contact-eyebrow{
+  color:#999;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.34em;
+}
+.contact-phone{
+  margin:0;
+  color:#f4f4f4;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(28px,3vw,42px);
+  font-weight:900;
+  letter-spacing:-.055em;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.contact-note{margin:0;color:#888;font-size:12px;line-height:1.65}
+.contact-test-tag{color:var(--red,#e71932);font-size:10px;font-weight:900;letter-spacing:.14em}
+.contact-detail-copy{margin:0;color:#d4d4d4;font-size:clamp(15px,1.35vw,18px);font-weight:650;line-height:1.55}
+.contact-form-panel{
+  padding:0;
+  color:#fff;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.contact-form-panel h3{
+  margin:0 0 10px;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(22px,2vw,28px);
+  font-weight:900;
+  letter-spacing:-.04em;
+}
+.contact-form-intro{margin:0 0 28px;color:#999;font-size:13px;line-height:1.6}
+.contact-form{display:grid;gap:20px}
+.contact-field{display:grid;gap:10px;padding-bottom:10px;border-bottom:1px solid #3a3a3a}
+.contact-field>span{color:#aaa;font-size:10px;font-weight:800;letter-spacing:.3em}
+.contact-field input{
+  width:100%;
+  min-width:0;
+  padding:4px 0 2px;
+  border:0;
+  outline:0;
+  border-radius:0;
+  background:transparent;
+  color:#fff;
+  font-size:15px;
+  box-shadow:none;
+}
+.contact-field input::placeholder{color:#626262;opacity:1}
+.contact-field:focus-within{border-bottom-color:var(--red,#e71932)}
+.contact-field input:focus-visible{outline:0}
+.contact-consent{display:flex;grid-template-columns:none;align-items:flex-start;gap:10px;color:#aaa;font-size:11px;line-height:1.5;cursor:pointer}
+.contact-consent input{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:0 0 13px;
+  width:13px;
+  height:13px;
+  margin:2px 0 0;
+  padding:0;
+  border:1px solid #888;
+  border-radius:1px;
+  background:#080808;
+  cursor:pointer;
+}
+.contact-consent input:checked{border-color:var(--red,#e71932);background:var(--red,#e71932);box-shadow:inset 0 0 0 3px #080808}
+.contact-consent input:focus-visible{outline:2px solid #ff6678;outline-offset:3px}
+.contact-submit{
+  justify-self:start;
+  min-width:150px;
+  min-height:48px;
+  margin-top:2px;
+  padding:14px 28px;
+  border:1px solid var(--red,#e71932);
+  border-radius:0;
+  background:var(--red,#e71932);
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.24em;
+  cursor:pointer;
+  transition:background .22s ease,border-color .22s ease,transform .22s ease;
+}
+.contact-submit:hover{background:#bd1026;border-color:#bd1026}
+.contact-submit:active{transform:translateY(1px)}
+.contact-form-status{min-height:0;margin:0;color:#f4f4f4;font-size:12px;line-height:1.5}
+.contact-form-status:not(:empty){padding:10px 12px;border-left:2px solid var(--red,#e71932);background:#ffffff08}
+.contact-form-disclaimer{margin:0;color:#666;font-size:10px;line-height:1.5}
+@media(max-width:760px){
+  #contact.contact-block{padding:64px 20px 76px}
+  .contact-block__title{margin-bottom:34px}
+  .contact-block__grid{grid-template-columns:1fr;gap:44px}
+  .contact-details{gap:26px}
+  .contact-phone{font-size:clamp(27px,7vw,36px)}
+  .contact-form-panel{padding-top:6px}
+}
+@media(max-width:380px){.contact-phone{font-size:25px}.contact-block__title{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.contact-submit{transition:none}}
+</style>
+
+
+<style id="elit-detail-premium-footer-style">
+.site-footer{
+  position:relative;
+  width:100%;
+  margin:0;
+  padding:clamp(54px,7vw,92px) 6.8% 0;
+  color:#f0f0f0;
+  background:#030303;
+  border-top:1px solid rgba(255,255,255,.13);
+  overflow:hidden;
+}
+.site-footer::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  pointer-events:none;
+}
+.site-footer__inner{
+  width:min(100%,1280px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(210px,1.2fr) minmax(115px,.55fr) minmax(220px,1fr) minmax(245px,1.15fr);
+  column-gap:clamp(24px,4.2vw,72px);
+  row-gap:42px;
+  padding-bottom:clamp(48px,6vw,78px);
+}
+.footer-brand__logo{
+  display:inline-flex;
+  align-items:center;
+  width:min(230px,100%);
+  margin:0 0 20px;
+}
+.footer-brand__logo img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:58px;
+  object-fit:contain;
+  object-position:left center;
+}
+.footer-brand p{
+  max-width:330px;
+  margin:0;
+  color:#929292;
+  font-size:clamp(12px,.88vw,14px);
+  line-height:1.75;
+  font-weight:550;
+}
+.footer-column{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+.footer-heading{
+  margin:0 0 10px;
+  color:#818181;
+  font-size:10px;
+  line-height:1.4;
+  font-weight:850;
+  letter-spacing:.34em;
+}
+.footer-column a,
+.footer-column p,
+.footer-document-link{
+  margin:0;
+  color:#d5d5d5;
+  font-size:clamp(11px,.82vw,13px);
+  line-height:1.7;
+  font-weight:650;
+}
+.footer-navigation a{
+  transition:color .2s ease;
+}
+.footer-navigation a:hover{
+  color:#e71932;
+}
+.footer-contact-phone{
+  color:#fff!important;
+  font-size:clamp(13px,1vw,15px)!important;
+  font-weight:850!important;
+  white-space:nowrap;
+}
+.footer-contact-phone span{
+  display:block;
+  margin-top:3px;
+  color:#e71932;
+  font-size:9px;
+  letter-spacing:.18em;
+}
+.footer-contact-email{
+  color:#aaa!important;
+  overflow-wrap:anywhere;
+}
+.footer-heading--sub{
+  margin:12px 0 0;
+}
+.footer-socials{
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-top:4px;
+  color:#9a9a9a;
+  font-size:11px;
+  font-weight:800;
+}
+.footer-document-link{
+  display:block;
+  padding:0;
+  border:0;
+  background:none;
+  color:#d5d5d5;
+  text-align:left;
+  cursor:pointer;
+  transition:color .2s ease;
+}
+.footer-document-link:hover,
+.footer-document-link:focus-visible{
+  color:#e71932;
+}
+.footer-document-link:focus-visible{
+  outline:1px solid #e71932;
+  outline-offset:4px;
+}
+.footer-legal-note{
+  margin-top:10px!important;
+  color:#777!important;
+  font-size:10px!important;
+  line-height:1.65!important;
+  font-style:italic;
+  font-weight:500!important;
+}
+.site-footer__bottom{
+  width:calc(100% + 13.6%);
+  margin-left:-6.8%;
+  min-height:66px;
+  padding:18px 6.8%;
+  border-top:1px solid rgba(255,255,255,.14);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  color:#8c8c8c;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+.site-footer__bottom span:last-child{
+  color:#bdbdbd;
+}
+#footer-documents{
+  scroll-margin-top:clamp(110px,14vh,150px);
+}
+.footer-document-dialog{
+  width:min(520px,calc(100vw - 28px));
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;
+  padding:0;
+  color:#f4f4f4;
+  background:rgba(15,15,15,.97);
+  box-shadow:0 30px 100px rgba(0,0,0,.7);
+}
+.footer-document-dialog::backdrop{
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(8px);
+}
+.footer-document-dialog__content{
+  padding:clamp(22px,4vw,34px);
+}
+.footer-document-dialog h2{
+  margin:0 0 14px;
+  font-size:clamp(20px,3vw,26px);
+  line-height:1.2;
+}
+.footer-document-dialog p{
+  margin:0 0 22px;
+  color:#b7b7b7;
+  font-size:13px;
+  line-height:1.75;
+}
+.footer-document-dialog button{
+  min-width:116px;
+}
+@media(max-width:980px){
+  .site-footer__inner{
+    grid-template-columns:1.1fr .75fr;
+    column-gap:40px;
+  }
+}
+@media(max-width:600px){
+  .site-footer{padding:48px 22px 0}
+  .site-footer__inner{
+    grid-template-columns:1fr 1fr;
+    gap:34px 22px;
+    padding-bottom:42px;
+  }
+  .footer-brand{grid-column:1/-1}
+  .footer-brand__logo{width:min(190px,70vw);margin-bottom:14px}
+  .footer-column{gap:10px}
+  .footer-heading{font-size:9px;letter-spacing:.25em}
+  .footer-column a,.footer-column p,.footer-document-link{font-size:11px}
+  .footer-contact-phone{font-size:12px!important;white-space:normal}
+  .footer-socials{gap:12px;font-size:10px}
+  .site-footer__bottom{
+    width:calc(100% + 44px);
+    margin-left:-22px;
+    min-height:58px;
+    padding:16px 22px;
+    font-size:8px;
+    letter-spacing:.12em;
+  }
+}
+@media(max-width:390px){
+  .site-footer__inner{grid-template-columns:1fr}
+  .footer-brand,.footer-column{grid-column:auto}
+  .site-footer__bottom{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .footer-navigation a,.footer-document-link{transition:none!important}
+}
+</style>
+
+
+<style id="cookie-banner-and-motion-blur-style">
+/* Compact cookie consent panel inspired by the supplied reference. */
+.cookie-consent{
+  position:fixed;
+  z-index:9999;
+  left:18px;
+  bottom:18px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:8px;
+  width:min(460px,calc(100vw - 36px));
+  min-height:58px;
+  padding:10px 10px 10px 14px;
+  color:#d5d5d5;
+  background:#101010;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 12px 38px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.025);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(0,12px,0);
+  transition:opacity .28s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility .28s;
+  font-family:inherit;
+}
+.cookie-consent.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translate3d(0,0,0);
+}
+.cookie-consent__message{
+  min-width:0;
+  margin:0;
+  color:#bdbdbd;
+  font-size:10px;
+  font-style:italic;
+  font-weight:700;
+  line-height:1.55;
+  letter-spacing:.005em;
+}
+.cookie-consent__more{
+  display:inline;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  color:#e4e4e4;
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+}
+.cookie-consent__more:hover{color:#fff;background:none;}
+.cookie-consent__action{
+  display:inline-flex;
+  min-width:82px;
+  min-height:34px;
+  align-items:center;
+  justify-content:center;
+  padding:0 11px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:0;
+  background:#111;
+  color:#e6e6e6;
+  font-family:inherit;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.12em;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.cookie-consent__action:hover{
+  background:#1b1b1b;
+  border-color:rgba(255,255,255,.3);
+  color:#fff;
+}
+.cookie-consent__action:focus-visible,.cookie-consent__more:focus-visible{
+  outline:2px solid #e71932;
+  outline-offset:3px;
+}
+
+/* A restrained directional-feel blur on page content only; fixed header remains crisp. */
+main{
+  filter:blur(var(--scroll-motion-blur,0px));
+  transition:filter 90ms linear;
+  will-change:filter;
+}
+@media(max-width:520px){
+  .cookie-consent{
+    left:12px;
+    bottom:12px;
+    width:calc(100vw - 24px);
+    gap:6px;
+    padding:10px;
+    grid-template-columns:minmax(0,1fr) auto auto;
+  }
+  .cookie-consent__message{font-size:9px;}
+  .cookie-consent__action{min-width:72px;padding:0 8px;font-size:8px;}
+}
+@media(max-width:380px){
+  .cookie-consent{grid-template-columns:1fr auto;}
+  .cookie-consent__message{grid-column:1/-1;}
+  .cookie-consent__action:first-of-type{grid-column:1;}
+  .cookie-consent__action:last-of-type{grid-column:2;}
+}
+@media(prefers-reduced-motion:reduce){
+  .cookie-consent,main{transition:none!important;filter:none!important;will-change:auto!important;}
+}
+</style>
+
+</head><body><header aria-label="Шапка сайта"><div class="header-liquid-panel" aria-hidden="true"></div><a class="logo" href="#home"><img src="brand.webp" alt="ЭлитДетейл"></a><button class="btn header-book-button" data-glass="button" data-book>▣ &nbsp; Записаться</button></header>
+<div class="section-nav-panel" id="section-nav-panel" aria-hidden="true" inert>
+  <nav class="section-nav" data-glass="tabs" aria-label="Навигация по разделам">
+  <a href="#portfolio" aria-current="page">Портфолио</a>
+  <a href="#about-studio">О нас</a>
+  <a href="#services">Услуги</a>
+  <a href="#contact">Контакты</a>
+  <a href="#footer-documents">Документы</a>
+</nav>
+</div><main><section class="intro" id="home" aria-label="ЭлитДетейл — центр детейлинга"><div class="stage"><div class="frame"><img class="studio-layer" src="studio.webp" alt=""><div class="shadow-layer"></div><img class="neutral-layer" src="car-neutral.webp" alt="BMW"><img class="warm-layer" src="car-warm.webp" alt=""><img class="headlight-layer" src="headlights.webp" alt=""><div class="title-lockup" aria-label="ЭлитДетейл — центр детейлинга"><div class="company-reveal"><img src="logo-company.webp" alt="ЭлитДетейл"></div><div class="descriptor-reveal"><img src="logo-descriptor.webp" alt="Центр детейлинга"></div></div></div></div></section><section id="philosophy-text" aria-label="Философия детейлинга">
+  <p class="philosophy-copy">Детейлинг для нас — это не пункт в прайсе. Это <span class="accent">философия</span> бережного отношения к машине: безупречная точность, проверенные материалы и <span class="accent">ювелирная работа</span> с каждой деталью.</p>
+</section>
+<section class="service-marquee" role="region" aria-label="Направления детейлинга">
+  <div class="service-marquee__track" aria-hidden="true">
+    <div class="service-marquee__group"><span class="service-marquee__item">Плёнка PPF</span><span class="service-marquee__item">Винил</span><span class="service-marquee__item">Керамика</span><span class="service-marquee__item">Полировка</span><span class="service-marquee__item">Тонировка</span><span class="service-marquee__item">Химчистка</span><span class="service-marquee__item">LLumar</span><span class="service-marquee__item">Гарантия</span></div>
+    <div class="service-marquee__group"><span class="service-marquee__item">Плёнка PPF</span><span class="service-marquee__item">Винил</span><span class="service-marquee__item">Керамика</span><span class="service-marquee__item">Полировка</span><span class="service-marquee__item">Тонировка</span><span class="service-marquee__item">Химчистка</span><span class="service-marquee__item">LLumar</span><span class="service-marquee__item">Гарантия</span></div>
+  </div>
+  <span class="service-marquee__sr-only">Плёнка PPF, Винил, Керамика, Полировка, Тонировка, Химчистка, LLumar, Гарантия.</span>
+</section>
+<section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+  <div class="portfolio-heading">
+    <h2 id="portfolio-title">Наши <span>работы</span></h2>
+    <p>Автомобили, детали и процессы, в которых важен каждый отражённый блик.</p>
+  </div>
+  <div class="portfolio-track" id="portfolio-track" role="region" aria-label="Галерея работ. Прокручивайте изображения по горизонтали" tabindex="0">
+    <figure class="portfolio-card"><img src="https://images.pexels.com/photos/29566879/pexels-photo-29566879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Чёрные премиальные внедорожники в автомобильном шоуруме" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="portfolio-card"><img src="https://images.pexels.com/photos/4141958/pexels-photo-4141958.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Детальный вид отполированного чёрного автомобиля в гараже" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="portfolio-card"><img src="https://images.pexels.com/photos/20051463/pexels-photo-20051463.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Мастера наносят защитную плёнку на кузов автомобиля" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="portfolio-card"><img src="https://images.pexels.com/photos/5233259/pexels-photo-5233259.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Мастер выполняет машинную полировку лакокрасочного покрытия" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="portfolio-card"><img src="https://images.pexels.com/photos/4876643/pexels-photo-4876643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Уход за кузовом чёрного спортивного автомобиля" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="portfolio-card"><img src="https://images.pexels.com/photos/34036028/pexels-photo-34036028.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Чёрный внедорожник у входа в детейлинг-студию" loading="lazy" decoding="async" draggable="false"></figure>
+  </div>
+  <div class="portfolio-progress" id="portfolio-progress" role="progressbar" aria-label="Прогресс просмотра фотографий" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="portfolio-progress__fill" id="portfolio-progress-fill"></span></div>
+</section>
+<section id="about-studio" aria-labelledby="about-studio-title">
+  <div class="about-top">
+    <figure class="about-photo">
+      <img src="about-studio.webp" alt="Мастер выполняет полировку кузова автомобиля в профессиональной студии детейлинга" loading="lazy" decoding="async">
+      <span class="about-photo__diamond-glass" data-glass="clear" data-glass-source="img" aria-hidden="true"></span>
+    </figure>
+    <div class="about-copy">
+      <h2 class="about-title" id="about-studio-title">Студия, где важна <span class="accent">каждая деталь</span></h2>
+      <div class="about-description">
+        <p>«ЭлитДетейл» — студия профессионального ухода за автомобилем. Мы внимательно оцениваем состояние кузова и салона, подбираем решения под конкретные задачи и бережно работаем с каждой поверхностью.</p>
+        <p>От подготовки до финального осмотра придерживаемся последовательного подхода: важны не только материалы и технологии, но и аккуратность на каждом этапе. Наша цель — подчеркнуть достоинства автомобиля и сохранить его ухоженный вид.</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-points" aria-label="Опыт и результаты ЭлитДетейл">
+    <article class="about-point">
+      <p class="about-point-number" aria-label="10 плюс лет на рынке детейлинга"><span class="counter-value" data-count-to="10">0</span><span>+</span></p>
+      <p class="about-point-description">лет на рынке детейлинга</p>
+    </article>
+    <article class="about-point">
+      <p class="about-point-number" aria-label="10 лет гарантии на плёнки LLumar"><span class="counter-value" data-count-to="10">0</span><span>лет</span></p>
+      <p class="about-point-description">гарантия на плёнки LLumar</p>
+    </article>
+    <article class="about-point">
+      <p class="about-point-number" aria-label="Более 2000 защищённых автомобилей"><span class="counter-value" data-count-to="2000">0</span><span>+</span></p>
+      <p class="about-point-description">защищённых автомобилей</p>
+    </article>
+  </div>
+</section><section class="section services-section" id="services" aria-labelledby="services-title">
+  <div class="services-heading">
+    <h2 id="services-title">Что мы <span>делаем</span></h2>
+    <p>Профессиональный детейлинг — это комплексный уход за автомобилем. Подбираем решения под состояние кузова, ваши задачи и желаемый результат.</p>
+  </div>
+  <div class="services-grid" id="services-grid">
+    <button class="service-card" data-glass="panel" type="button" data-book="Защита кузова плёнкой" aria-label="Подробнее: защита кузова плёнкой">
+      <span class="service-card__media"><img src="services-ppf.webp" alt="Защита кузова автомобиля прозрачной плёнкой" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Защита кузова плёнкой</span><span class="service-card__description">Сохраняем лакокрасочное покрытие от сколов, царапин и дорожного абразива.</span></span></span>
+    </button>
+    <button class="service-card" data-glass="panel" type="button" data-book="Антикоррозийная обработка кузова" aria-label="Подробнее: антикоррозийная обработка кузова">
+      <span class="service-card__media"><img src="services-antikor.webp" alt="Мастер выполняет защитную обработку кузова автомобиля" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Антикоррозийная обработка кузова</span><span class="service-card__description">Защита скрытых полостей и днища от влаги, реагентов и коррозии.</span></span></span>
+    </button>
+    <button class="service-card" data-glass="panel" type="button" data-book="Керамическое покрытие" aria-label="Подробнее: керамическое покрытие">
+      <span class="service-card__media"><img src="services-ceramic.webp" alt="Нанесение защитного состава на кузов автомобиля" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Керамическое покрытие</span><span class="service-card__description">Добавляем глубину блеска, гидрофобный эффект и дополнительную защиту ЛКП.</span></span></span>
+    </button>
+    <button class="service-card" data-glass="panel" type="button" data-book="Оклейка винилом" aria-label="Подробнее: оклейка винилом">
+      <span class="service-card__media"><img src="services-vinyl.webp" alt="Автомобиль с виниловой оклейкой в студии" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Оклейка винилом</span><span class="service-card__description">Меняем внешний вид автомобиля и защищаем покрытие качественной виниловой плёнкой.</span></span></span>
+    </button>
+    <button class="service-card" data-glass="panel" type="button" data-book="Полировка кузова" aria-label="Подробнее: полировка кузова">
+      <span class="service-card__media"><img src="services-polish.webp" alt="Мастер выполняет машинную полировку кузова" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Полировка кузова</span><span class="service-card__description">Удаляем мелкие дефекты, восстанавливаем гладкость и насыщенность цвета.</span></span></span>
+    </button>
+    <button class="service-card" data-glass="panel" type="button" data-book="Тонировка и бронирование стёкол" aria-label="Подробнее: тонировка и бронирование стёкол">
+      <span class="service-card__media"><img src="services-tint.webp" alt="Интерьер автомобиля с затемнёнными стёклами" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Тонировка и бронирование стёкол</span><span class="service-card__description">Снижаем нагрев салона и защищаем стеклянные поверхности от повреждений.</span></span></span>
+    </button>
+    <button class="service-card service-card--extra" data-glass="panel" type="button" data-book="Химчистка салона" aria-label="Подробнее: химчистка салона" hidden>
+      <span class="service-card__media"><img src="services-interior.webp" alt="Деликатная чистка кожаного салона автомобиля" loading="lazy" decoding="async"></span>
+      <span class="service-card__body"><span class="service-card__copy"><span class="service-card__title">Химчистка салона</span><span class="service-card__description">Очищаем обивку и труднодоступные зоны, возвращая салону аккуратный вид.</span></span></span>
+    </button>
+  </div>
+  <button class="services-more" data-glass="button" type="button" id="services-more" aria-expanded="false" aria-controls="services-grid">Показать все услуги</button>
+</section><section id="elit-principles" aria-labelledby="elit-principles-title">
+  <div class="principles-inner">
+    <div class="principles-quote">
+      <span class="principles-quote-mark" aria-hidden="true">«</span>
+      <h2 class="principles-quote-text" id="elit-principles-title">Даже премиальная плёнка раскрывает свои защитные свойства только при точной установке.</h2>
+      <p class="principles-signature">ПРИНЦИП ЭЛИТДЕТЕЙЛ</p>
+    </div>
+    <ol class="principles-list" aria-label="Преимущества ЭлитДетейл">
+      <li class="principles-item">
+        <p class="principles-number" aria-hidden="true">01</p>
+        <div>
+          <h3>Более 10 лет в детейлинге</h3>
+          <p>Опыт на рынке ухода, обновления и защиты автомобилей.</p>
+        </div>
+      </li>
+      <li class="principles-item">
+        <p class="principles-number" aria-hidden="true">02</p>
+        <div>
+          <h3>10 лет гарантии на плёнки LLumar</h3>
+          <p>Долгосрочная защита с гарантией на установленные плёнки LLumar.</p>
+        </div>
+      </li>
+      <li class="principles-item">
+        <p class="principles-number" aria-hidden="true">03</p>
+        <div>
+          <h3>2000+ защищённых автомобилей</h3>
+          <p>Практический опыт работы с автомобилями разных марок и классов.</p>
+        </div>
+      </li>
+      <li class="principles-item">
+        <p class="principles-number" aria-hidden="true">04</p>
+        <div>
+          <h3>Контроль каждой детали</h3>
+          <p>Внимание к подготовке, материалам, установке и финальному результату.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section><section class="contact-block" id="contact" aria-labelledby="contact-title">
+  <div class="contact-block__inner">
+    <h2 class="contact-block__title" id="contact-title">Записаться в студию</h2>
+    <div class="contact-block__grid">
+      <div class="contact-details">
+        <div class="contact-detail">
+          <span class="contact-eyebrow">ТЕЛЕФОН</span>
+          <p class="contact-phone">+7 (000) 000-00-00</p>
+          <p class="contact-note"><span class="contact-test-tag">ТЕСТОВЫЙ НОМЕР</span> — замените на рабочий перед публикацией сайта.</p>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-eyebrow">КОНСУЛЬТАЦИЯ</span>
+          <p class="contact-detail-copy">Поможем подобрать подходящую услугу, расскажем о материалах и ответим на вопросы по уходу и защите автомобиля.</p>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-eyebrow">ЗАПИСЬ В СТУДИЮ</span>
+          <p class="contact-detail-copy">Оставьте имя и номер телефона. Мы согласуем удобное время и уточним детали обращения.</p>
+        </div>
+      </div>
+      <div class="contact-form-panel" data-glass="panel">
+        <h3>Бесплатная консультация</h3>
+        <p class="contact-form-intro">Оставьте имя и телефон — специалист свяжется с вами.</p>
+        <form class="contact-form" id="contact-form">
+          <label class="contact-field">
+            <span>ИМЯ</span>
+            <input name="contact-name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+          </label>
+          <label class="contact-field">
+            <span>ТЕЛЕФОН</span>
+            <input name="contact-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+          </label>
+          <label class="contact-consent">
+            <input type="checkbox" name="personal-data" required>
+            <span>Я даю согласие на обработку персональных данных.</span>
+          </label>
+          <label class="contact-consent">
+            <input type="checkbox" name="privacy-policy" required>
+            <span>Я ознакомлен(а) с политикой обработки персональных данных.</span>
+          </label>
+          <button class="contact-submit" data-glass="button" type="submit">ОТПРАВИТЬ</button>
+          <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+          <p class="contact-form-disclaimer">Демонстрационная форма: отправка заявок пока не подключена.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section></main>
+<footer class="site-footer" aria-label="Подвал сайта">
+  <div class="site-footer__inner">
+    <section class="footer-brand" aria-label="О студии">
+      <a class="footer-brand__logo" href="#home" aria-label="ЭлитДетейл — на главную">
+        <img src="brand.webp" alt="ЭлитДетейл">
+      </a>
+      <p>Студия профессионального детейлинга в Саранске. Уход, обновление и защита автомобиля — с вниманием к каждой детали.</p>
+    </section>
+
+    <nav class="footer-column footer-navigation" aria-label="Навигация в подвале">
+      <h2 class="footer-heading">НАВИГАЦИЯ</h2>
+      <a href="#home">Главная</a>
+      <a href="#services">Услуги</a>
+      <a href="#about-studio">О нас</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+
+    <section class="footer-column footer-contacts" aria-labelledby="footer-contacts-title">
+      <h2 class="footer-heading" id="footer-contacts-title">КОНТАКТЫ</h2>
+      <p>Саранск, Республика Мордовия,<br>ул. Богдана Хмельницкого, 1А</p>
+      <p class="footer-contact-phone">+7 (000) 000-00-00 <span>ТЕСТОВЫЙ НОМЕР</span></p>
+      <p class="footer-contact-email">Электронная почта — уточняется</p>
+      <h3 class="footer-heading footer-heading--sub">РЕЖИМ РАБОТЫ</h3>
+      <p>Пн–Пт 8:30–20:00<br>Сб–Вс 10:30–18:00</p>
+      <div class="footer-socials" aria-label="Социальные сети">
+        <span>ВКонтакте</span>
+        <span>Instagram</span>
+        <span>Drive2</span>
+      </div>
+    </section>
+
+    <section class="footer-column footer-documents" id="footer-documents" aria-labelledby="footer-documents-title">
+      <h2 class="footer-heading" id="footer-documents-title">ДОКУМЕНТЫ</h2>
+      <button type="button" class="footer-document-link" data-footer-document="privacy">Политика в отношении обработки персональных данных</button>
+      <button type="button" class="footer-document-link" data-footer-document="consent">Согласие на обработку персональных данных</button>
+      <button type="button" class="footer-document-link" data-footer-document="prices">Информация о ценах (не является публичной офертой)</button>
+      <button type="button" class="footer-document-link" data-footer-document="cookies">Настройки cookie</button>
+      <p class="footer-legal-note">Юридические реквизиты будут добавлены после подтверждения данных оператора.</p>
+    </section>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© <span id="footer-current-year">2026</span> ЭЛИТДЕТЕЙЛ</span>
+    <span>СТУДИЯ ДЕТЕЙЛИНГА</span>
+  </div>
+</footer><dialog><form><h2 style="font-size:30px;margin:0">Запись</h2><label>Имя<input name="name" required autocomplete="name"></label><label>Телефон<input name="phone" type="tel" required autocomplete="tel"></label><label>Услуга<select name="service">
+  <option>Защита кузова плёнкой</option>
+  <option>Антикоррозийная обработка кузова</option>
+  <option>Керамическое покрытие</option>
+  <option>Оклейка винилом</option>
+  <option>Полировка кузова</option>
+  <option>Тонировка и бронирование стёкол</option>
+  <option>Химчистка салона</option>
+</select></label><button class="btn" data-glass="button" type="submit">Подготовить заявку</button><button class="btn" data-glass="button" type="button" id="close">Закрыть</button><p id="status" role="status" class="muted"></p></form></dialog><script>const d=document.querySelector('dialog'),f=d.querySelector('form');document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{if(b.dataset.book)f.service.value=b.dataset.book;d.showModal()});document.querySelector('#close').onclick=()=>d.close();f.onsubmit=e=>{e.preventDefault();document.querySelector('#status').textContent='Заявка подготовлена. Отправка пока не подключена.'};</script>
+<dialog class="footer-document-dialog" id="footer-document-dialog" aria-labelledby="footer-document-dialog-title">
+  <div class="footer-document-dialog__content">
+    <h2 id="footer-document-dialog-title">Документы</h2>
+    <p id="footer-document-dialog-copy">Информация будет добавлена перед публикацией сайта.</p>
+    <button class="btn" type="button" id="footer-document-dialog-close" data-glass="button">Закрыть</button>
+  </div>
+</dialog>
+<script id="footer-documents-script">
+(()=>{
+  const dialog=document.getElementById('footer-document-dialog');
+  const title=document.getElementById('footer-document-dialog-title');
+  const copy=document.getElementById('footer-document-dialog-copy');
+  const close=document.getElementById('footer-document-dialog-close');
+  if(!dialog||!title||!copy||!close) return;
+
+  const documents={
+    privacy:{
+      title:'Политика обработки персональных данных',
+      copy:'Окончательная редакция политики будет опубликована после подтверждения юридических реквизитов оператора и фактического порядка обработки данных на сайте.'
+    },
+    consent:{
+      title:'Согласие на обработку персональных данных',
+      copy:'Текст согласия будет размещён после уточнения реквизитов оператора, перечня обрабатываемых данных, целей и сроков их обработки.'
+    },
+    prices:{
+      title:'Информация о ценах',
+      copy:'Стоимость работ зависит от состояния автомобиля, выбранной услуги и материалов. Актуальная информация будет размещена в разделе услуг; этот раздел не является публичной офертой.'
+    },
+    cookies:{
+      title:'Настройки cookie',
+      copy:'Сайт использует cookie для аналитики и улучшения работы. Вы можете принять или отклонить их использование. Свой выбор можно изменить в любой момент через пункт «Настройки cookie» внизу сайта.'
+    }
+  };
+
+  document.querySelectorAll('[data-footer-document]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      if(button.dataset.footerDocument==='cookies'){
+        window.dispatchEvent(new CustomEvent('elitdetail:open-cookie-settings'));
+        return;
+      }
+      const item=documents[button.dataset.footerDocument];
+      if(!item) return;
+      title.textContent=item.title;
+      copy.textContent=item.copy;
+      dialog.showModal();
+    });
+  });
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target===dialog) dialog.close();
+  });
+
+  const year=document.getElementById('footer-current-year');
+  if(year) year.textContent=String(new Date().getFullYear());
+})();
+</script>
+
+<script>(async()=>{
+  const frameImages=[...document.querySelectorAll('.frame img,header img')];
+  await Promise.all(frameImages.map(img=>img.decode().catch(()=>{})));
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timing=reduced
+    ? {lights:0,car:0,bg:0,title:0,header:0}
+    : {lights:400,car:950,bg:1450,title:2050,header:2050};
+  const easing='cubic-bezier(.22,1,.36,1)';
+  const play=(element,keyframes,delay,duration)=>{
+    if(!element) return null;
+    return element.animate(keyframes,{delay:reduced?0:delay,duration:reduced?1:duration,easing,fill:'both'});
+  };
+
+  // 1. Headlights turn on first, while the car and studio remain hidden.
+  play(document.querySelector('.headlight-layer'),[
+    {opacity:0},
+    {opacity:1}
+  ],timing.lights,550);
+
+  // 2. The car body appears after the headlights, still against the dark stage.
+  // The car does not move or zoom: it simply becomes visible in place,
+  // as though the headlights have revealed it from the darkness.
+  play(document.querySelector('.neutral-layer'),[
+    {opacity:0},
+    {opacity:1}
+  ],timing.car,450);
+
+  // 3. Reveal the warm rim-light and contact shadow together with the car.
+  // They fade in at the same time and never translate or scale, so the car
+  // is revealed only once and stays locked in its original position.
+  play(document.querySelector('.warm-layer'),[
+    {opacity:0},
+    {opacity:1}
+  ],timing.car,450);
+  play(document.querySelector('.shadow-layer'),[
+    {opacity:0},
+    {opacity:.55}
+  ],timing.car+40,350);
+
+  // 4. Reveal the full studio background after the complete car is visible.
+  play(document.querySelector('.studio-layer'),[
+    {opacity:0,transform:'scale(1.025)'},
+    {opacity:1,transform:'scale(1)'}
+  ],timing.bg,420);
+
+  // 4. Reveal the company name in its lower position, then lift the descriptor from behind it.
+  // The descriptor finishes above the company name, matching the supplied combined logo artwork.
+  play(document.querySelector('.company-reveal'),[
+    {clipPath:'inset(0 100% 0 0)'},
+    {clipPath:'inset(0 0 0 0)'}
+  ],timing.title,1050);
+  // The descriptor starts fully underneath the company layer and travels upward.
+  // The company layer has the higher z-index, so it masks the descriptor until it clears
+  // the top edge of the company name and settles above it.
+  play(document.querySelector('.descriptor-reveal img'),[
+    {transform:'translateY(160%)'},
+    {transform:'translateY(0)'}
+  ],timing.title,650);
+
+  // 5. Reveal the entire header as one synchronized group.
+  // Keep every header link/button inert until the entrance animation has fully finished.
+  const header=document.querySelector('header');
+  header.inert=true;
+  header.setAttribute('aria-hidden','true');
+  header.style.pointerEvents='none';
+
+  const headerAnimations=[];
+  headerAnimations.push(play(header,[{opacity:0},{opacity:1}],timing.header,520));
+  // Start with the company logo, then let each navigation item and the booking
+  // button follow in a short cascade. The small stagger makes the header feel
+  // like a coordinated sequence rather than one flat group animation.
+  const headerItems=[header.querySelector('.logo'),...header.querySelectorAll('nav a'),header.querySelector('.btn')].filter(Boolean);
+  const headerStagger=70;
+  headerItems.forEach((item,index)=>headerAnimations.push(play(item,[
+    {opacity:0,transform:'translateY(-32px)'},
+    {opacity:1,transform:'translateY(0)'}
+  ],timing.header+index*headerStagger,520)));
+
+  // Keep the header inactive until the last item in the cascade has landed.
+  await Promise.all(headerAnimations.filter(Boolean).map(animation=>animation.finished.catch(()=>{})));
+  header.inert=false;
+  header.removeAttribute('aria-hidden');
+  header.style.pointerEvents='auto';
+})();</script>
+<script id="car-scroll-zoom-script">
+(()=>{
+  const frame=document.querySelector('.frame');
+  if(!frame) return;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reducedMotion.matches) return;
+
+  let rafPending=false;
+  const maxZoom=0.045; // up to 4.5% larger while scrolling down
+  const updateZoom=()=>{
+    const range=Math.max(window.innerHeight*0.9,1);
+    const progress=Math.min(Math.max(window.scrollY/range,0),1);
+    const scale=1+maxZoom*progress;
+    frame.style.setProperty('--car-scroll-scale',scale.toFixed(4));
+    rafPending=false;
+  };
+  const scheduleUpdate=()=>{
+    if(rafPending) return;
+    rafPending=true;
+    window.requestAnimationFrame(updateZoom);
+  };
+
+  window.addEventListener('scroll',scheduleUpdate,{passive:true});
+  window.addEventListener('resize',scheduleUpdate,{passive:true});
+  reducedMotion.addEventListener?.('change',event=>{
+    if(event.matches){
+      frame.style.removeProperty('--car-scroll-scale');
+      window.removeEventListener('scroll',scheduleUpdate);
+      window.removeEventListener('resize',scheduleUpdate);
+    }
+  });
+  updateZoom();
+})();
+</script>
+
+<script id="services-reveal-script">
+(()=>{
+  const services=document.querySelector('#services');
+  if(!services) return;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduceMotion.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('has-services-reveal');
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  },{threshold:0.01,rootMargin:'0px 0px -16% 0px'});
+  observer.observe(services);
+})();
+</script>
+
+
+<script id="scrolling-header-panel-script">
+(()=>{
+  const header=document.querySelector('header');
+  if(!header) return;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let rafPending=false;
+
+  const updateHeaderPanel=()=>{
+    const revealDistance=Math.min(180,Math.max(110,window.innerHeight*.2));
+    let progress=Math.min(Math.max(window.scrollY/revealDistance,0),1);
+    // Smoothstep avoids a mechanical, linear drop and lets the panel settle gently.
+    progress=progress*progress*(3-2*progress);
+
+    if(reduceMotion.matches){
+      const visible=window.scrollY>8?1:0;
+      header.style.setProperty('--header-panel-alpha',window.scrollY>3?'1':'0');
+      header.style.setProperty('--header-panel-y','0px');
+      header.style.setProperty('--header-panel-scale','1');
+      header.style.setProperty('--header-drop','0px');
+    }else{
+      header.style.setProperty('--header-panel-alpha',window.scrollY>3?'1':'0');
+      header.style.setProperty('--header-panel-y',`${(-16*(1-progress)).toFixed(2)}px`);
+      header.style.setProperty('--header-panel-scale',(0.86+0.14*progress).toFixed(3));
+      // The header content itself settles slightly lower as its backing panel unfolds.
+      header.style.setProperty('--header-drop',`${(9*progress).toFixed(2)}px`);
+    }
+    rafPending=false;
+  };
+  const scheduleHeaderPanel=()=>{
+    if(rafPending) return;
+    rafPending=true;
+    window.requestAnimationFrame(updateHeaderPanel);
+  };
+
+  window.addEventListener('scroll',scheduleHeaderPanel,{passive:true});
+  window.addEventListener('resize',scheduleHeaderPanel,{passive:true});
+  reduceMotion.addEventListener?.('change',scheduleHeaderPanel);
+  updateHeaderPanel();
+})();
+</script>
+
+
+<script id="about-stat-counters-script">
+(()=>{
+  const counters=[...document.querySelectorAll('#about-studio .about-point .counter-value')];
+  if(!counters.length) return;
+
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish=(counter)=>{
+    counter.textContent=String(Number(counter.dataset.countTo)||0);
+    counter.dataset.counted='true';
+  };
+
+  const animate=(counter)=>{
+    if(counter.dataset.counted==='true') return;
+    const target=Math.max(0,Number(counter.dataset.countTo)||0);
+    counter.dataset.counted='true';
+    if(reducedMotion){
+      counter.textContent=String(target);
+      return;
+    }
+
+    const duration=target>=1000?1650:1250;
+    const startTime=performance.now();
+    const tick=(now)=>{
+      const progress=Math.min((now-startTime)/duration,1);
+      // Ease-out cubic: the number moves quickly at first and settles gently.
+      const eased=1-Math.pow(1-progress,3);
+      const current=Math.round(target*eased);
+      counter.textContent=String(current);
+      if(progress<1){
+        requestAnimationFrame(tick);
+      }else{
+        counter.textContent=String(target);
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if(!('IntersectionObserver' in window)){
+    counters.forEach(animate);
+    return;
+  }
+
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting){
+        const counter=entry.target.querySelector('.counter-value');
+        if(counter) animate(counter);
+        observer.unobserve(entry.target);
+      }
+    }
+  },{threshold:0.35,rootMargin:'0px 0px -6% 0px'});
+
+  document.querySelectorAll('#about-studio .about-point').forEach(card=>observer.observe(card));
+})();
+</script>
+
+
+<script id="services-more-script">
+(()=>{
+  const grid=document.getElementById('services-grid');
+  const extra=grid?.querySelector('.service-card--extra');
+  const toggle=document.getElementById('services-more');
+  if(!grid||!extra||!toggle) return;
+  toggle.addEventListener('click',()=>{
+    const expanded=toggle.getAttribute('aria-expanded')==='true';
+    const next=!expanded;
+    toggle.setAttribute('aria-expanded',String(next));
+    extra.hidden=!next;
+    grid.classList.toggle('is-expanded',next);
+    toggle.textContent=next?'Скрыть дополнительные услуги':'Показать все услуги';
+  });
+})();
+</script>
+
+<script src="liquid-glass.min.js"></script>
+
+<script id="elit-secondary-glass-navigation-script">
+(()=>{
+  const panel=document.querySelector('#section-nav-panel');
+  const nav=panel?.querySelector('.section-nav');
+  const links=nav?[...nav.querySelectorAll('a[href^="#"]')]:[];
+  if(!panel||!nav||!links.length) return;
+
+  const initialise=()=>{
+    const destinations=links.map(link=>{
+      const href=link.getAttribute('href');
+      return {href,link,element:document.getElementById(href.slice(1))};
+    }).filter(item=>item.element);
+    if(!destinations.length) return;
+
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+    const HYSTERESIS=16;
+    let stops=[];
+    let activeIndex=0;
+    let lastVisibility=null;
+    let scrollRaf=0;
+    let resizeObserver=null;
+
+    const recomputeStops=()=>{
+      const activationLine=clamp(window.innerHeight*.34,150,290);
+      const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+      // Leave room for the hysteresis band so the last section can activate at page bottom.
+      const maxTrigger=Math.max(0,maxScroll-HYSTERESIS);
+      stops=destinations.map((item,index)=>{
+        const top=item.element.getBoundingClientRect().top+window.scrollY;
+        return index===0?0:clamp(top-activationLine,0,maxTrigger);
+      });
+      for(let i=1;i<stops.length;i++) stops[i]=Math.max(stops[i],Math.min(maxTrigger,stops[i-1]+1));
+    };
+
+    // Keep the lens locked to one tab. Change tabs only after crossing a section boundary.
+    // A small hysteresis band prevents flicker if the scroll position jitters around a boundary.
+    const getActiveIndex=()=>{
+      const y=window.scrollY;
+      let index=clamp(activeIndex,0,destinations.length-1);
+      while(index<destinations.length-1 && y>=stops[index+1]+HYSTERESIS) index++;
+      while(index>0 && y<=stops[index]-HYSTERESIS) index--;
+      return index;
+    };
+
+    const placeLens=(index)=>{
+      const item=destinations[index];
+      const navRect=nav.getBoundingClientRect();
+      const itemRect=item.link.getBoundingClientRect();
+      const x=itemRect.left-navRect.left;
+      const y=itemRect.top-navRect.top;
+      nav.style.setProperty('--elit-scroll-lens-transform',`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`);
+      nav.style.setProperty('--elit-scroll-lens-width',`${itemRect.width.toFixed(2)}px`);
+      nav.style.setProperty('--elit-scroll-lens-height',`${itemRect.height.toFixed(2)}px`);
+      nav.style.setProperty('--elit-scroll-lens-radius',`${Math.min(itemRect.height/2,24).toFixed(2)}px`);
+    };
+
+    const activate=(index)=>{
+      destinations.forEach((item,itemIndex)=>{
+        if(itemIndex===index){
+          if(item.link.getAttribute('aria-current')!=='page') item.link.setAttribute('aria-current','page');
+        }else if(item.link.hasAttribute('aria-current')){
+          item.link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const updateVisibility=()=>{
+      const scrolled=window.scrollY>55;
+      if(scrolled===lastVisibility) return;
+      panel.classList.toggle('is-visible',scrolled);
+      panel.inert=!scrolled;
+      panel.setAttribute('aria-hidden',String(!scrolled));
+      lastVisibility=scrolled;
+    };
+
+    const update=()=>{
+      updateVisibility();
+      const nextIndex=getActiveIndex();
+      if(nextIndex!==activeIndex){
+        activeIndex=nextIndex;
+        placeLens(activeIndex);
+        activate(activeIndex);
+      }
+    };
+
+    const schedule=()=>{
+      if(scrollRaf) return;
+      scrollRaf=requestAnimationFrame(()=>{
+        scrollRaf=0;
+        update();
+      });
+    };
+
+    // Set the initial position before enabling transitions to prevent a visible jump on load.
+    recomputeStops();
+    activeIndex=0;
+    while(activeIndex<destinations.length-1 && window.scrollY>=stops[activeIndex+1]+HYSTERESIS) activeIndex++;
+    activate(activeIndex);
+    placeLens(activeIndex);
+    updateVisibility();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.add('is-lens-ready')));
+
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',()=>{
+      recomputeStops();
+      placeLens(activeIndex);
+      schedule();
+    },{passive:true});
+    window.addEventListener('hashchange',schedule);
+    if('ResizeObserver' in window){
+      resizeObserver=new ResizeObserver(()=>{
+        recomputeStops();
+        placeLens(activeIndex);
+        schedule();
+      });
+      resizeObserver.observe(document.body);
+      resizeObserver.observe(nav);
+    }
+    links.forEach(link=>link.addEventListener('click',()=>{
+      // Let the browser's smooth anchor scroll determine when the next section becomes active.
+      requestAnimationFrame(schedule);
+    }));
+    update();
+  };
+
+  // Wait until Liquid Glass has created its actual pill, then position that pill ourselves.
+  const waitForLens=()=>{
+    const lens=nav.querySelector(':scope > .lg-rest.lg-pill');
+    if(lens){initialise();return;}
+    requestAnimationFrame(waitForLens);
+  };
+  waitForLens();
+})();
+</script>
+
+<script id="elit-portfolio-gallery-script">
+(()=>{
+  const track=document.getElementById('portfolio-track');
+  const fill=document.getElementById('portfolio-progress-fill');
+  const progress=document.getElementById('portfolio-progress');
+  if(!track||!fill||!progress) return;
+
+  let raf=0;
+  const updateProgress=()=>{
+    const max=Math.max(0,track.scrollWidth-track.clientWidth);
+    const value=max>0?Math.min(1,Math.max(0,track.scrollLeft/max)):1;
+    fill.style.transform=`scaleX(${value})`;
+    progress.setAttribute('aria-valuenow',String(Math.round(value*100)));
+  };
+  const scheduleUpdate=()=>{
+    if(raf) return;
+    raf=requestAnimationFrame(()=>{raf=0;updateProgress()});
+  };
+
+  track.addEventListener('scroll',scheduleUpdate,{passive:true});
+  window.addEventListener('resize',scheduleUpdate,{passive:true});
+  if('ResizeObserver' in window){
+    const resizeObserver=new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(track);
+    resizeObserver.observe(track.parentElement);
+  }
+
+  // Convert vertical mouse-wheel movement into horizontal gallery movement.
+  // During an active wheel gesture, temporarily disable smooth programmatic
+  // scrolling and snap points. Otherwise every wheel tick starts a new smooth
+  // animation and interrupts the previous one, making the last images hard
+  // to reach. At the exact gallery edge, let the next wheel event scroll the page.
+  const originalScrollBehavior = track.style.scrollBehavior;
+  const originalScrollSnapType = track.style.scrollSnapType;
+  let wheelIdleTimer = 0;
+
+  track.addEventListener('wheel', event => {
+    if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (max <= 1) return;
+
+    // Normalize line/page wheel deltas to CSS pixels.
+    const unit = event.deltaMode === 1 ? 16 : (event.deltaMode === 2 ? track.clientHeight : 1);
+    const delta = event.deltaY * unit;
+    const current = track.scrollLeft;
+    const target = Math.min(max, Math.max(0, current + delta));
+
+    // If already at the requested edge, do not prevent the page from scrolling.
+    if (Math.abs(target - current) < 0.25) return;
+
+    event.preventDefault();
+
+    // Make each wheel tick deterministic instead of launching competing
+    // smooth-scroll animations. Restore the normal snap behaviour after a pause.
+    track.style.scrollBehavior = 'auto';
+    track.style.scrollSnapType = 'none';
+    track.scrollLeft = target;
+
+    if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
+    wheelIdleTimer = setTimeout(() => {
+      track.style.scrollBehavior = originalScrollBehavior;
+      track.style.scrollSnapType = originalScrollSnapType;
+      wheelIdleTimer = 0;
+    }, 240);
+  }, { passive: false });
+
+  // Click-and-drag interaction for desktop users.
+  let dragging=false,startX=0,startScroll=0,moved=false,pointerId=null;
+  track.addEventListener('pointerdown',event=>{
+    if(event.pointerType!=='mouse'||event.button!==0) return;
+    dragging=true;moved=false;pointerId=event.pointerId;
+    startX=event.clientX;startScroll=track.scrollLeft;
+    track.classList.add('is-dragging');
+    track.setPointerCapture?.(pointerId);
+  });
+  track.addEventListener('pointermove',event=>{
+    if(!dragging||event.pointerId!==pointerId) return;
+    const delta=event.clientX-startX;
+    if(Math.abs(delta)>4) moved=true;
+    if(moved){track.scrollLeft=startScroll-delta;event.preventDefault()}
+  });
+  const stopDragging=event=>{
+    if(!dragging||(event&&event.pointerId!==pointerId)) return;
+    dragging=false;pointerId=null;track.classList.remove('is-dragging');
+    if(moved){track.dataset.justDragged='1';setTimeout(()=>delete track.dataset.justDragged,80)}
+    scheduleUpdate();
+  };
+  track.addEventListener('pointerup',stopDragging);
+  track.addEventListener('pointercancel',stopDragging);
+  track.addEventListener('lostpointercapture',stopDragging);
+  track.addEventListener('click',event=>{
+    if(track.dataset.justDragged==='1'){event.preventDefault();event.stopPropagation()}
+  },true);
+
+  track.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault();
+      track.scrollBy({left:(event.key==='ArrowRight'?1:-1)*track.clientWidth*.72,behavior:'smooth'});
+    }
+  });
+
+  updateProgress();
+  window.addEventListener('load',scheduleUpdate,{once:true});
+})();
+</script>
+
+
+<script id="elitdetail-contact-form-demo">
+(()=>{
+  const form=document.getElementById('contact-form');
+  const status=document.getElementById('contact-form-status');
+  if(!form||!status) return;
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+    status.textContent='Спасибо! Форма заполнена. Для реальной отправки нужно подключить обработчик заявок.';
+  });
+})();
+</script>
+
+
+<div class="cookie-consent" id="cookie-consent" role="region" aria-label="Настройки cookie" aria-hidden="true">
+  <p class="cookie-consent__message">
+    Сайт использует cookie для аналитики и улучшения работы.
+    <button class="cookie-consent__more" id="cookie-consent-more" type="button">Подробнее</button>
+  </p>
+  <button class="cookie-consent__action" id="cookie-consent-accept" type="button">ПРИНЯТЬ</button>
+  <button class="cookie-consent__action" id="cookie-consent-reject" type="button">ОТКЛОНИТЬ</button>
+</div>
+<script id="cookie-consent-script">
+(()=>{
+  const banner=document.getElementById('cookie-consent');
+  const accept=document.getElementById('cookie-consent-accept');
+  const reject=document.getElementById('cookie-consent-reject');
+  const more=document.getElementById('cookie-consent-more');
+  if(!banner||!accept||!reject||!more) return;
+
+  const STORAGE_KEY='elitdetail-cookie-choice-v1';
+  const show=()=>{
+    banner.classList.add('is-visible');
+    banner.setAttribute('aria-hidden','false');
+  };
+  const hide=()=>{
+    banner.classList.remove('is-visible');
+    banner.setAttribute('aria-hidden','true');
+  };
+  const saveChoice=value=>{
+    try{localStorage.setItem(STORAGE_KEY,value);}catch(_error){/* Keep the choice for the current page view if storage is unavailable. */}
+    banner.dataset.choice=value;
+    hide();
+  };
+
+  let savedChoice=null;
+  try{savedChoice=localStorage.getItem(STORAGE_KEY);}catch(_error){}
+  if(!savedChoice){
+    requestAnimationFrame(()=>requestAnimationFrame(show));
+  }else{
+    banner.dataset.choice=savedChoice;
+  }
+
+  accept.addEventListener('click',()=>saveChoice('accepted'));
+  reject.addEventListener('click',()=>saveChoice('rejected'));
+  window.addEventListener('elitdetail:open-cookie-settings',show);
+
+  more.addEventListener('click',()=>{
+    const dialog=document.getElementById('footer-document-dialog');
+    const title=document.getElementById('footer-document-dialog-title');
+    const copy=document.getElementById('footer-document-dialog-copy');
+    if(dialog&&title&&copy&&typeof dialog.showModal==='function'){
+      title.textContent='Использование cookie';
+      copy.textContent='Cookie помогают сайту работать корректно и, при подключении аналитики, понимать, как улучшается его работа. Вы можете принять или отклонить использование необязательных cookie. Свой выбор можно изменить в любое время через пункт «Настройки cookie» в подвале сайта.';
+      dialog.showModal();
+    }
+  });
+})();
+</script>
+<script id="scroll-motion-blur-script">
+(()=>{
+  const content=document.querySelector('main');
+  if(!content) return;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduceMotion.matches) return;
+
+  let lastY=window.scrollY;
+  let lastTime=performance.now();
+  let rafId=0;
+  let idleTimer=0;
+
+  const resetBlur=()=>{
+    content.style.setProperty('--scroll-motion-blur','0px');
+    idleTimer=0;
+  };
+  const updateBlur=now=>{
+    rafId=0;
+    const currentY=window.scrollY;
+    const elapsed=Math.max(8,now-lastTime);
+    const distance=Math.abs(currentY-lastY);
+    const velocity=distance/elapsed;
+    // Keep the effect subtle: faster movement adds a little more blur, never enough to obscure text.
+    const blur=Math.min(.85,Math.pow(velocity,.78)*.19);
+    content.style.setProperty('--scroll-motion-blur',`${blur.toFixed(2)}px`);
+    lastY=currentY;
+    lastTime=now;
+    if(idleTimer) clearTimeout(idleTimer);
+    idleTimer=setTimeout(resetBlur,115);
+  };
+  const schedule=()=>{
+    if(!rafId) rafId=requestAnimationFrame(updateBlur);
+  };
+
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('scrollend',resetBlur,{passive:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      if(rafId) cancelAnimationFrame(rafId);
+      if(idleTimer) clearTimeout(idleTimer);
+      rafId=0;
+      resetBlur();
+      lastY=window.scrollY;
+      lastTime=performance.now();
+    }
+  });
+  reduceMotion.addEventListener?.('change',event=>{
+    if(event.matches){
+      if(rafId) cancelAnimationFrame(rafId);
+      if(idleTimer) clearTimeout(idleTimer);
+      rafId=0;
+      content.style.removeProperty('--scroll-motion-blur');
+      window.removeEventListener('scroll',schedule);
+    }
+  });
+})();
+</script>
+
+</body></html>
